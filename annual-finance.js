@@ -36,3 +36,7 @@ function financeSummaryPanel(){const r=financeRecord(),t=financeTotals(r);if(!as
 const dashboardBeforeFinance=dashboardHTML;dashboardHTML=function(){return financeSummaryPanel()+dashboardBeforeFinance();};
 const annualBeforeFinance=annualHTML;annualHTML=function(){return financeSummaryPanel()+annualBeforeFinance();};
 render();
+// Keep the statistics sheet responsive; only its wide data table scrolls.
+const annualBeforeResponsive=annualHTML;
+annualHTML=function(){const html=annualBeforeResponsive(),wide=annualSection!=='waste';return html.replace(/<table>/g,(wide?'<p class="annual-scroll-hint">표를 좌우로 밀어 나머지 항목을 확인하세요.</p>':'')+'<div class="annual-table-scroll" role="region" aria-label="'+(annualSection==='individuals'?'개별 참여 통계':annualSection==='waste'?'폐기물 종류별 통계':'월별 통계')+' 표" tabindex="0"><table class="annual-data-table annual-data-'+annualSection+'">').replace(/<\/table>/g,'</table></div>');};
+render();

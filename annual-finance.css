@@ -1,1 +1,32 @@
 .finance-report{max-width:1200px;margin:auto;line-height:1.8}.finance-report h2{margin-top:30px;border-bottom:1px solid #e5c7b1;padding-bottom:10px}.finance-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.finance-report input,.finance-report select,.finance-report textarea{width:100%;min-width:100px;padding:9px;border:1px solid #dcc8b9;border-radius:6px;background:white}.finance-report textarea{min-width:0}.finance-scroll{overflow-x:auto;margin:12px 0}.finance-report td,.finance-report th{padding:10px}.finance-detail{border:1px solid #e9d5c5;border-radius:8px;padding:15px;margin:12px 0}.finance-detail summary{cursor:pointer;font-weight:700}.finance-save{margin-top:30px;padding:18px;background:#fff3e8}.paper[data-view=finance],.paper[data-view=financeEdit]{min-width:0;background:transparent;border:0;padding:24px}@media(max-width:650px){.finance-fields{grid-template-columns:1fr}.finance-report{padding:16px!important}}@media print{.finance-report button{display:none}.finance-detail{break-inside:avoid}.finance-scroll{overflow:visible}}
+.paper[data-view=annual]{min-width:0;width:100%;max-width:1550px;overflow-wrap:anywhere}
+.paper[data-view=annual] .annual-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+.paper[data-view=annual] .annual-metrics article{min-width:0}
+.paper[data-view=annual] .annual-metrics strong{font-size:clamp(17px,2vw,24px);line-height:1.4;overflow-wrap:anywhere}
+.annual-table-scroll{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;border:1px solid #e8d4c2;border-radius:8px;isolation:isolate}
+.annual-data-table{table-layout:auto!important;width:100%}
+.annual-data-summary{min-width:1100px}.annual-data-individuals{min-width:680px}.annual-data-waste{min-width:0}
+.annual-data-table td,.annual-data-table th{padding:12px 10px;white-space:nowrap;line-height:1.6;height:auto}
+.annual-data-table th{white-space:normal;min-width:78px}
+.annual-data-table tr>td:first-child,.annual-data-table thead tr>th:first-child{position:sticky;left:0;z-index:1;background:#fff8f0;box-shadow:1px 0 #e8d4c2}
+.annual-data-table thead tr>th:first-child{background:#b95c24;color:white;z-index:2}
+.annual-scroll-hint{display:none;font-size:12px;color:#805f49;margin:12px 0 8px}
+@media(max-width:750px){
+ .paper[data-view=annual]{padding:18px 12px;margin:0}
+ .paper[data-view=annual]>.report-panel{padding:16px 12px}
+ .paper[data-view=annual] .annual-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .paper[data-view=annual] .annual-metrics article{padding:12px 10px}
+ .paper[data-view=annual] .annual-metrics small{font-size:12px;line-height:1.6}
+ .paper[data-view=annual] .annual-metrics strong{font-size:18px}
+ .paper[data-view=annual] .report-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .paper[data-view=annual] .report-kpis article{min-width:0;padding:12px 8px}
+ .paper[data-view=annual] .report-kpis strong{font-size:17px;line-height:1.5;overflow-wrap:anywhere}
+ .paper[data-view=annual] h1{font-size:21px;line-height:1.5;clear:both}
+ .paper[data-view=annual] h2{font-size:18px;line-height:1.5}
+ .paper[data-view=annual] .annual-tools{gap:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .paper[data-view=annual] .annual-tools>*{width:100%;min-width:0;font-size:12px;padding:10px 8px}
+ .paper[data-view=annual] .annual-definitions{line-height:1.9;font-size:12px}
+ .annual-scroll-hint{display:block}
+ .annual-data-table td,.annual-data-table th{font-size:12px;padding:10px 8px}
+}
+@media print{.annual-scroll-hint{display:none}.annual-table-scroll{overflow:visible;border:0}.annual-data-table{min-width:0;width:100%;table-layout:fixed!important}.annual-data-table td,.annual-data-table th{white-space:normal;font-size:10px;padding:5px 3px}.annual-data-table tr>td:first-child,.annual-data-table thead tr>th:first-child{position:static}.paper[data-view=annual] .annual-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
