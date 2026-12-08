@@ -225,7 +225,19 @@ render();
 .assembly-minutes .assembly-files{margin-top:32px}
 @media(max-width:600px){.assembly-minutes .minutes-item{grid-template-columns:1fr;gap:6px}.assembly-minutes .minutes-section{font-size:19px;margin-top:32px}.assembly-minutes p{font-size:14px;line-height:1.9}}
 @media print{.assembly-minutes .minutes-section,.assembly-minutes .minutes-subsection{break-after:avoid}.assembly-minutes p{orphans:3;widows:3}.assembly-minutes .minutes-item{break-inside:avoid}}
-</style><style>.individual-group{text-align:left!important;background:#f5e7dc!important;padding:12px!important;font-weight:700}</style>
+</style><style>.individual-group{text-align:left!important;background:#f5e7dc!important;padding:12px!important;font-weight:700}</style><script>
+let adminUnlocked=false;
+const adminViews=new Set(['people','ops','rooms','teams','waste','money','archive','assembly']);
+function adminLoginHTML(){return '<section class="report-panel admin-login"><h1>작성 · 관리</h1><p>관리자 비밀번호를 입력하세요.</p><form onsubmit="event.preventDefault();adminLogin(this)"><label>비밀번호<input type="password" name="password" autocomplete="current-password" required></label><button type="submit">관리자 로그인</button><p role="status" id="adminMessage"></p></form></section>';}
+async function adminLogin(form){const button=form.querySelector('button');button.disabled=true;try{const response=await fetch('/api/admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:form.elements.password.value})});const result=await response.json();if(!response.ok||!result.authenticated)throw Error(result.message||'로그인할 수 없습니다.');adminUnlocked=true;manageExpanded=true;view='people';render();}catch(e){document.getElementById('adminMessage').textContent=e.message;}finally{button.disabled=false;}}
+async function adminLogout(){try{await fetch('/api/admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'logout'})});}finally{adminUnlocked=false;manageExpanded=false;view='report';render();}}
+const renderBeforeAdmin=render;
+render=function(){if(adminViews.has(view)&&!adminUnlocked)view='adminLogin';if(view==='adminLogin'){document.getElementById('paper').innerHTML=adminLoginHTML();document.getElementById('paper').dataset.view='adminLogin';document.getElementById('settings').hidden=true;document.querySelector('.guide').hidden=true;document.getElementById('tabs').innerHTML=navigationHTML();}else renderBeforeAdmin();if(!adminUnlocked){const manage=document.querySelector('.manage-nav');if(manage)manage.outerHTML='<div class="manage-nav"><button onclick="view=\'adminLogin\';render()">작성 · 관리 🔒</button></div>';document.querySelectorAll('.toolbar .actions button').forEach(b=>{if(!b.id.includes('png')&&!b.textContent.includes('PNG'))b.hidden=true;});}else{const manage=document.querySelector('.manage-nav');if(manage)manage.insertAdjacentHTML('beforeend','<button onclick="adminLogout()">관리자 로그아웃</button>');}};
+for(const name of ['archiveProject','newProject','openArchived','chooseBackup','deleteArchived']){const original=window[name];if(typeof original==='function')window[name]=function(...args){if(!adminUnlocked){view='adminLogin';render();return false;}return original.apply(this,args);};}
+fetch('/api/admin',{cache:'no-store'}).then(r=>r.json()).then(r=>{adminUnlocked=!!r.authenticated;render();}).catch(()=>{});
+setInterval(()=>{if(adminUnlocked)fetch('/api/admin',{cache:'no-store'}).then(r=>r.json()).then(r=>{if(!r.authenticated){adminUnlocked=false;render();}}).catch(()=>{adminUnlocked=false;render();});},60000);
+render();
+</script><style>.admin-login{max-width:440px;margin:40px auto}.admin-login form{display:grid;gap:16px}.admin-login input{display:block;width:100%;margin-top:8px;padding:12px}.admin-login #adminMessage{color:#b43c24}</style>
 <style>
 .monthly-project{max-width:960px;margin:0 auto 36px;padding:clamp(20px,4vw,44px)!important;word-break:keep-all;overflow-wrap:anywhere}
 .monthly-project>h1{font-size:26px;line-height:1.5;margin:8px 0 16px}.monthly-project>h2{font-size:20px;margin:34px 0 18px;padding-bottom:12px;border-bottom:2px solid #eab38e}
